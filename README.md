@@ -25,7 +25,11 @@
 ## 快速开始
 
 ### 方式一：直接下载发布版（推荐）
-在 GitHub Releases 页面下载 `STS2ModManager.exe`，放在任意目录双击即可运行（配置 `config.json` 与缩略图缓存 `.cache/` 将保存在程序同级目录）。
+在 [GitHub Releases](https://github.com/Cac3C/sts2modmanager/releases) 页面下载 `STS2ModManager.exe`，放在任意目录双击即可运行（配置 `config.json` 与缩略图缓存 `.cache/` 将保存在程序同级目录）。
+
+> **关于首次运行提示「Windows 已保护你的电脑 / 未知发布者」的说明**  
+> 本工具为个人开源免费项目，暂未购买商业代码签名证书，因此 Windows Defender SmartScreen 在首次运行时会弹出未知发布者提醒。点击弹窗中的 **「更多信息」→「仍要运行」** 即可正常打开。  
+> 所有发布版 `STS2ModManager.exe` 均由本仓库 [GitHub Actions](https://github.com/Cac3C/sts2modmanager/actions) 直接从公开源码自动构建并附带 `.sha256` 校验文件；若仍有顾虑，也可直接阅读源码并使用下方「方式二：从源码运行」或自行打包。
 
 ### 方式二：从源码运行
 

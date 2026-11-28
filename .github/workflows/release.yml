@@ -57,6 +57,10 @@ jobs:
             ### 使用方式
             直接下载下方 **`STS2ModManager.exe`**，放到任意文件夹双击即可运行（无需安装 Python）。
 
+            > **首次运行提示「未知发布者」说明**  
+            > 本项目为个人开源软件，暂未购买商业代码签名证书，首次运行可能触发 Windows Defender SmartScreen 的「Windows 已保护你的电脑 / 未知发布者」提示。点击 **「更多信息」→「仍要运行」** 即可正常使用。  
+            > 本发布版由本仓库 [GitHub Actions](https://github.com/Cac3C/sts2modmanager/actions) 从公开源码自动构建并附带 `STS2ModManager.exe.sha256` 校验文件；你也可以随时查看源码直接通过 Python 运行。
+
             ### 主要功能
             - 自动通过 Windows 注册表与 Steam `libraryfolders.vdf` 定位创意工坊目录（`2868840`）、本地 `mods` 目录及 `settings.save`，也支持自定义模组文件夹
             - 显示模组名称与缩略图（自动缓存 Steam 创意工坊官方缩略图，离线回退本地与 `.pck` 内嵌图标）
