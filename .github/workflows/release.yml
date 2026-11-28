@@ -1,0 +1,68 @@
+name: Build and Release Windows EXE
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag name (e.g. v1.0.0)'
+        required: true
+        default: 'v1.0.0'
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt pyinstaller
+
+      - name: Build single-file EXE with PyInstaller
+        run: |
+          python -m PyInstaller --clean --noconfirm sts2_manager.spec
+
+      - name: Verify built EXE exists
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "dist\STS2ModManager.exe")) {
+            Write-Error "dist\STS2ModManager.exe was not generated!"
+            exit 1
+          }
+          $item = Get-Item "dist\STS2ModManager.exe"
+          $hash = (Get-FileHash $item.FullName -Algorithm SHA256).Hash
+          Write-Host "Built: $($item.Name) ($([math]::Round($item.Length / 1MB, 2)) MB) SHA256: $hash"
+          "$hash  STS2ModManager.exe" | Out-File -FilePath "dist\STS2ModManager.exe.sha256" -Encoding ascii
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+          name: "杀戮尖塔 2 模组管理器 ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}"
+          generate_release_notes: true
+          body: |
+            ### 使用方式
+            直接下载下方 **`STS2ModManager.exe`**，放到任意文件夹双击即可运行（无需安装 Python）。
+
+            ### 主要功能
+            - 自动通过 Windows 注册表与 Steam `libraryfolders.vdf` 定位创意工坊目录（`2868840`）、本地 `mods` 目录及 `settings.save`，也支持自定义模组文件夹
+            - 显示模组名称与缩略图（自动缓存 Steam 创意工坊官方缩略图，离线回退本地与 `.pck` 内嵌图标）
+            - 原生安全读写 `settings.save` 控制单个/批量开关及全局总开关（首次修改自动备份）
+            - 支持拖动列表卡片调整模组加载顺序，提供「按依赖自动排序」与置顶/上下微调按钮
+            - 同步标注 Steam 客户端中处于「本地禁用」状态的工坊模组
+          files: |
+            dist/STS2ModManager.exe
+            dist/STS2ModManager.exe.sha256

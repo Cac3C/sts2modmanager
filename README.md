@@ -32,8 +32,8 @@
 需要 Python 3.10 及以上版本：
 
 ```bash
-git clone https://github.com/<你的用户名>/sts2manager.git
-cd sts2manager
+git clone https://github.com/Cac3C/sts2modmanager.git
+cd sts2modmanager
 pip install -r requirements.txt
 python main.py
 ```
